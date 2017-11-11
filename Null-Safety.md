@@ -123,3 +123,30 @@ if (human.id != null &&) {
    println("invalid json")
 }
 ```Kotlin
+#### 使用通りにプロパティを宣言した改善例
+```Kotlin
+data class Human(
+    val id: Int,
+    val name: String,
+    val email: String?
+)
+
+val human = Human(91, "Taro", "taro@hoge.com")
+println("The humam's id : ${human.id}, name_length: ${human.name.length}")
+
+human.email?.let {
+   println("email_length: ${human.email.length}")
+}
+```
+
+## lateinit修飾子
+初期化の時だけ値が決まっておらず、値を利用する時は必ずnullではない場合
+```Kotlin
+private lateinit var textView: TextView
+
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstance)
+    setContentView(R.layout.activity_main)
+    textView = findViewById(R.id.textView) as TextView
+}
+```
