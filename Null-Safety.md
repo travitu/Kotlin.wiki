@@ -10,5 +10,5 @@ nullを許容する型
 val a: String? = null  // OK
 var b: String? = "abc"
 b = null  // OK
-var c = b.length  // OK
+var c = b.length  // error
 ```
