@@ -93,3 +93,33 @@ fun foo(node: Node): String? {
 }
 ```
 ?:の右辺でreturn式やthrowを投げることもできる
+
+### !!演算子
+!!演算子を使用
+```
+var a: String? = "abc"
+val result1 = a!!.length
+println(result1)  // 3
+
+a = null
+val result2 = a!!.length
+println(resutl2)  // NullPointerException
+```
+## NUllableを利用すべきとき
+すべてNullableで宣言すれば安全だが、無駄なnullチェックで冗長になるため、基本的に値の不在が想定される場合に利用する。  
+例：サーバーからのJSONレスポンスからHumanインスタンスを生成する。idとnameの値は必須。emailはオプションとする。
+#### すべてのフィールドをNullableで宣言した例
+```Kotlin
+data class Human(
+    val id: Int?
+    val name: String?
+    val email: String?
+)
+
+val human = Human(91, "Taro", "taro@hoge.com")
+if (human.id != null &&) {
+   println("The humam's id : ${human.id}, name_length: ${human.name.length}")
+} else {
+   println("invalid json")
+}
+```Kotlin
