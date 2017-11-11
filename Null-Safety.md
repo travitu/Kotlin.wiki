@@ -150,3 +150,4 @@ override fun onCreate(savedInstanceState: Bundle?) {
     textView = findViewById(R.id.textView) as TextView
 }
 ```
+nullチェック不要で、Swiftの`暗黙的アンラップ`のように使える。
