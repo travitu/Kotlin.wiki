@@ -22,4 +22,68 @@ b = null  // error
 var c = b.length  // OK
 ```
 
+## Nullableへのアクセス方法
+Nullable typeの変数や定数にアクセスして値を利用する方法は４つ
+* nullチェック
+* Safe Call演算子
+* Elvis演算子
+* !!演算子
+
+### nullチェック
+条件式でnullチェックしてから使用
+```Kotlin
+var b: String? = "abc"
+val length: if (b != null) b.length else -1
+println(length) // 3
+```
+コンパイラがnullチェックの情報を追跡するため、if内でlengthメソッドの呼び出しが許可される
+
+```Kotlin
+val b: String? = "abc"
+if (b != null && b.length > 0) {
+   print("String of length ${b.length}")
+} else {
+   print("Empty string")
+}
+```
+この方法は、nullチェックの後でnullに変わるかもしれないので、bが`immutable`なところでのみ利用可能。
+
+### Safe Call演算子
+#### ?.演算子を使用
+```Kotlin
+var a: String? = "abc"
+println(a?.length)  // 3
+
+var b: String? = null
+println(b?.length)  // null
+```
+?とドットの記号を使った演算子。Swiftのオプショナルチェインと同じ感覚で使える。
+
+```Kotlin
+bob.?department?head?name
+```
+このようなチェーン呼び出しは、いずれかのプロパティがnullであればnullを返す。
+
+#### ?.演算子 + let を使用
+```Kotlin
+val listWithNulls: List<String?> = ListOf("A", null)
+for (item in listWithNulls) {
+    item?.let {println(it)}  // prints A and ignnores null
+}
+```
+値がnullではないときだけ、何かを処理したい場合
+
+### Elvis演算子
+#### ?:演算子を使用
+aがnullでない場合はそれを使用し、aがnullの場合は値bを使用するということが出来る
+```Kotlin
+var s: String? = "abc"
+val result = a?.length ?: 1
+println(result)  // 3
+
+a = null
+val result2 = a?.length ?: 1
+println(result2)  // 1
+```
+?とコロンの記号を使った演算子。Swiftの??演算子を使ったアンラップと同じ感覚で使える。
 
