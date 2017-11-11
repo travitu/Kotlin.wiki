@@ -86,4 +86,10 @@ val result2 = a?.length ?: 1
 println(result2)  // 1
 ```
 ?とコロンの記号を使った演算子。Swiftの??演算子を使ったアンラップと同じ感覚で使える。
-
+```Kotlin
+fun foo(node: Node): String? {
+    val parent = node.getParent() ?: return null
+    val name = node.getName() ?: throw IllegalArgumentException("name expected")
+}
+```
+?:の右辺でreturn式やthrowを投げることもできる
